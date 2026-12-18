@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f0e9" />
+    <meta name="description" content="Sublitex: práctica oral de preguntas para sustentación." />
+    <title>Sublitex · Práctica de sustentación</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./preguntas.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#practica" aria-label="Sublitex, ir a práctica">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Sublitex</span>
+        </a>
+        <nav class="main-nav" aria-label="Secciones">
+          <button type="button" class="nav-link is-active" data-view="practica" aria-current="page">Tarjetas</button>
+          <button type="button" class="nav-link" data-view="exposicion">Exposición</button>
+          <button type="button" class="nav-link" data-view="progreso">Progreso</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="view-practica" class="view" aria-labelledby="practice-title">
+          <div class="section-intro">
+            <p class="eyebrow">PRÁCTICA ORAL</p>
+            <h1 id="practice-title">Una pregunta a la vez.</h1>
+            <p class="intro-copy">Responde en voz alta, compara tu respuesta y refuerza lo que te cuesta recordar.</p>
+          </div>
+
+          <div class="practice-toolbar">
+            <div class="mode-switch" role="group" aria-label="Modo de selección">
+              <button type="button" class="mode-button is-active" data-mode="smart" aria-pressed="true">Repaso inteligente</button>
+              <button type="button" class="mode-button" data-mode="random" aria-pressed="false">Aleatorio</button>
+            </div>
+            <span class="bank-count" id="bank-count">0 preguntas</span>
+          </div>
+
+          <article class="question-card" aria-labelledby="question-text">
+            <div class="card-topline">
+              <span class="category-pill" id="question-category">Lista para empezar</span>
+              <span class="question-number" id="question-number">Sublitex</span>
+            </div>
+
+            <div class="question-layout">
+              <div class="question-copy">
+                <h2 id="question-text">Pulsa «Generar pregunta» para comenzar.</h2>
+                <p class="question-hint" id="question-hint">Tendrás un minuto para pensar y responder en voz alta.</p>
+              </div>
+              <div class="timer-disc" id="question-timer" style="--timer-progress: 0%" role="timer" aria-label="Tiempo restante">
+                <div class="timer-inner">
+                  <strong id="question-remaining">01:00</strong>
+                  <span>restante</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="answer-panel" id="answer-panel" hidden>
+              <p class="answer-label">RESPUESTA DE REFERENCIA</p>
+              <p id="answer-text"></p>
+              <p class="answer-time" id="answer-time"></p>
+            </div>
+
+            <p class="outcome-line" id="outcome-line" aria-live="polite"></p>
+
+            <div class="card-actions">
+              <button type="button" class="button button-primary" id="next-question-btn">Generar pregunta <span aria-hidden="true">→</span></button>
+              <div class="action-pair" id="respond-actions" hidden>
+                <button type="button" class="button button-success" id="finish-btn">Terminé</button>
+                <button type="button" class="button button-danger" id="dont-know-btn">No la sé</button>
+              </div>
+              <div class="action-pair" id="grade-actions" hidden>
+                <button type="button" class="button button-success" id="correct-btn">La respondí bien</button>
+                <button type="button" class="button button-danger" id="review-btn">Necesito repasarla</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="below-card">
+            <p>Si pulsas «Terminé», revisa la respuesta antes de calificarte. Las preguntas falladas volverán con más frecuencia.</p>
+            <div class="bank-tools">
+              <input type="file" id="json-upload" accept=".json,application/json" hidden />
+              <button type="button" class="text-button" id="import-btn">Importar JSON</button>
+              <button type="button" class="text-button" id="default-bank-btn" hidden>Usar banco inicial</button>
+            </div>
+          </div>
+          <p class="status-message" id="bank-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="view-exposicion" class="view" aria-labelledby="presentation-title" hidden>
+          <div class="section-intro">
+            <p class="eyebrow">ENSAYO DE EXPOSICIÓN</p>
+            <h1 id="presentation-title">Practica con tu tiempo.</h1>
+            <p class="intro-copy">Elige los 15 minutos de la exposición completa o 6 minutos y 30 segundos para practicar tu parte individual.</p>
+            <div class="mode-switch presentation-mode-switch" role="group" aria-label="Duración de la exposición">
+              <button type="button" class="mode-button is-active" data-presentation-mode="complete" aria-pressed="true">Completa · 15:00</button>
+              <button type="button" class="mode-button" data-presentation-mode="individual" aria-pressed="false">Individual · 6:30</button>
+            </div>
+          </div>
+          <div class="presentation-card">
+            <p class="presentation-label">TIEMPO RESTANTE</p>
+            <div class="presentation-time" id="presentation-time" role="timer">15:00</div>
+            <div class="presentation-track" aria-hidden="true"><span id="presentation-progress"></span></div>
+            <p class="presentation-note" id="presentation-note" aria-live="polite">Exposición completa lista. Cuando estés listo, inicia el ensayo.</p>
+            <div class="presentation-actions">
+              <button type="button" class="button button-primary" id="presentation-start">Iniciar</button>
+              <button type="button" class="button button-secondary" id="presentation-pause" disabled>Pausar</button>
+              <button type="button" class="button button-ghost" id="presentation-reset">Reiniciar</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-progreso" class="view" aria-labelledby="progress-title" hidden>
+          <div class="section-intro">
+            <p class="eyebrow">TU AVANCE</p>
+            <h1 id="progress-title">Lo que ya dominas. Lo que sigue.</h1>
+            <p class="intro-copy">El progreso se guarda en este navegador para el banco de preguntas activo.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><span>Respondidas</span><strong id="stat-answered">0</strong></div>
+            <div class="stat-card"><span>Aciertos</span><strong id="stat-correct">0</strong></div>
+            <div class="stat-card"><span>Para repasar</span><strong id="stat-review">0</strong></div>
+            <div class="stat-card"><span>Tiempo promedio</span><strong id="stat-time">—</strong></div>
+          </div>
+          <div class="weak-section">
+            <div class="weak-heading">
+              <div>
+                <h2>Prioridad de repaso</h2>
+                <p>Preguntas que fallaste o que aún no recuerdas con facilidad.</p>
+              </div>
+              <button type="button" class="text-button reset-button" id="reset-progress">Reiniciar progreso</button>
+            </div>
+            <ol class="weak-list" id="weak-list"></ol>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">Sublitex · Practica con calma, responde con claridad.</footer>
+    </div>
+  </body>
+</html>

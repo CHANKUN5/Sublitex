@@ -1,0 +1,15 @@
+SUBLITEX - Práctica de sustentación SOFI
+
+1. Descomprime el ZIP completo en una carpeta.
+2. Abre index.html con doble clic en Chrome, Edge u otro navegador actual.
+3. En "Tarjetas", genera una pregunta. Tienes 1 minuto para responder en voz alta.
+4. Pulsa "Terminé" para ver la respuesta y marcar si acertaste, o "No la sé" para enviarla a repaso.
+5. En "Exposición" puedes elegir 15 minutos para la presentación completa o
+   6 minutos y 30 segundos para practicar tu parte individual.
+6. El progreso se guarda en el navegador de cada persona; no se comparte entre equipos.
+
+El banco incluido contiene 35 preguntas. También encontrarás un PDF para estudiar
+sin abrir la aplicación: SOFI_Preguntas_para_memorizar.pdf.
+
+Mantén todos los archivos del ZIP juntos en la misma carpeta. No hace falta instalar
+programas ni tener conexión a Internet.
