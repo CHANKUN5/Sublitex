@@ -102,7 +102,7 @@ Revisamos los flujos funcionales principales y el backend contiene pruebas autom
 
 **Tema:** Despliegue
 
-La web, la API y PostgreSQL se ejecutan en contenedores Docker dentro de un VPS. Después del despliegue se comprueba la comunicación entre capas y el acceso con los distintos roles.
+El diagrama muestra un VPS de Hetzner donde ejecutamos, mediante Docker Compose, SOFI-WEB, la API NestJS y PostgreSQL 16. Traefik recibe las peticiones HTTPS: dirige botfn.sublitex.pe a la web y botbk.sublitex.pe a la API. La web consume la API con JWT; el backend aplica la lógica y consulta PostgreSQL por la red interna. Así se distinguen presentación, lógica y datos dentro de un único servidor.
 
 ## 18. ¿Qué hacen si se cae el sistema y cuál es el plan para recuperarlo?
 
