@@ -8,8 +8,9 @@ SUBLITEX - Práctica de sustentación SOFI
    6 minutos y 30 segundos para practicar tu parte individual.
 6. El progreso se guarda en el navegador de cada persona; no se comparte entre equipos.
 
-El banco incluido contiene 35 preguntas. También encontrarás un PDF para estudiar
-sin abrir la aplicación: SOFI_Preguntas_para_memorizar.pdf.
+El banco incluido contiene 35 preguntas. Puedes leerlas sin abrir la aplicación
+en PREGUNTAS_Y_RESPUESTAS.md. Si quieres un PDF, generarlo con generar_pdf.py
+requiere Python y reportlab.
 
 Mantén todos los archivos del ZIP juntos en la misma carpeta. No hace falta instalar
 programas ni tener conexión a Internet.

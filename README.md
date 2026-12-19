@@ -20,7 +20,8 @@ El banco inicial contiene **35 preguntas**. Puedes importar otro archivo JSON co
 | `index.html`, `styles.css`, `app.js` | Aplicación web |
 | `preguntas.json`, `preguntas.js` | Banco inicial de preguntas |
 | `PREGUNTAS_Y_RESPUESTAS.md` | Preguntas y respuestas para lectura |
-| `SOFI_Preguntas_para_memorizar.pdf` | Versión PDF para estudiar |
-| `generar_pdf.py` | Script para generar el PDF |
+| `generar_pdf.py` | Script para generar un PDF de estudio desde `preguntas.json` |
 
 Mantén `index.html`, `styles.css`, `app.js` y `preguntas.js` juntos en la misma carpeta para abrir la aplicación sin conexión.
+
+Si quieres el PDF, instala `reportlab` y ejecuta `python generar_pdf.py`. El archivo generado se llama `SOFI_Preguntas_para_memorizar.pdf` y queda en tu carpeta local.
